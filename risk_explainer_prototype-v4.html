@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Risk Explainer – CoreBid</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #09090b;
+      --card: #ffffff;
+      --muted: #f4f4f5;
+      --muted-fg: #71717a;
+      --border: #e4e4e7;
+      --input: #e4e4e7;
+      --ring: #18181b;
+      --primary: #18181b;
+      --primary-fg: #fafafa;
+      --secondary: #f4f4f5;
+      --secondary-fg: #18181b;
+      --radius: 0.5rem;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font: 14px/1.5 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .material-symbols-outlined {
+      font-size: 16px;
+      line-height: 1;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+
+    #w { max-width: 420px; margin: 0 auto; padding: 20px 16px; }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted-fg);
+      background: var(--muted);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 9999px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    h2 {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0 0 2px;
+    }
+    p { margin: 4px 0; }
+    .mu { color: var(--muted-fg); font-size: 13px; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--fg);
+      margin: 12px 0 6px;
+    }
+    input[type=number] {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 14px;
+      border: 1px solid var(--input);
+      border-radius: calc(var(--radius) - 2px);
+      background: var(--bg);
+      color: var(--fg);
+      outline: none;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input[type=number]:focus {
+      border-color: var(--ring);
+      box-shadow: 0 0 0 2px rgb(24 24 27 / 0.12);
+    }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      width: 100%;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: calc(var(--radius) - 2px);
+      border: 1px solid var(--primary);
+      margin-top: 8px;
+      cursor: pointer;
+      background: var(--primary);
+      color: var(--primary-fg);
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.15s ease, opacity 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+    }
+    button:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
+    button:active:not(:disabled) { transform: scale(0.985); opacity: 1; }
+    button:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+    button.sec {
+      background: var(--bg);
+      color: var(--secondary-fg);
+      border: 1px solid var(--border);
+    }
+    button.sec:hover:not(:disabled) { background: var(--secondary); opacity: 1; }
+    button.bad {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-style: dashed;
+    }
+    button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+    .g { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .m {
+      background: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) - 2px);
+      padding: 10px 12px;
+    }
+    .m span { display: block; font-size: 11px; font-weight: 500; color: var(--muted-fg); }
+    .m b { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; color: var(--fg); }
+
+    .bar {
+      display: flex;
+      height: 10px;
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      overflow: hidden;
+      margin: 14px 0 6px;
+      background: var(--muted);
+    }
+    .bar i { display: block; height: 100%; }
+    .lab { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted-fg); }
+
+    .al {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--fg);
+      box-shadow: var(--shadow-sm);
+    }
+    .al .material-symbols-outlined { margin-top: 2px; font-size: 18px; }
+    .al.e { border-color: var(--fg); background: var(--muted); }
+    .al.w { border-style: dashed; border-color: var(--fg); }
+    .al.o { background: var(--bg); }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      color: var(--fg);
+      background: var(--secondary);
+      margin-bottom: 8px;
+    }
+    .chip.f { border-style: dashed; color: var(--muted-fg); background: var(--bg); }
+
+    .chk-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      font-weight: 400;
+      color: var(--muted-fg);
+      margin-top: 10px;
+      cursor: pointer;
+    }
+    input[type=checkbox] { accent-color: var(--primary); width: 14px; height: 14px; margin: 0; }
+
+    input[type=range] { width: 100%; accent-color: var(--primary); margin: 8px 0; cursor: pointer; }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      font-size: 13px;
+      border-bottom: 1px solid var(--border);
+    }
+    .row:last-child { border: 0; padding-bottom: 0; }
+    .row span { color: var(--muted-fg); }
+    .row b { font-weight: 600; }
+
+    .nav {
+      display: flex;
+      gap: 4px;
+      justify-content: center;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted-fg);
+      margin-top: 14px;
+    }
+    .nav button.pill {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) - 2px);
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 12px;
+      box-shadow: none;
+    }
+    .nav button.pill:hover:not(:disabled) { background: var(--muted); transform: translateY(-1px); opacity: 1; }
+    .nav button.pill.on { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div id="w">
+    <header class="top">
+      <span class="brand">
+        <span class="material-symbols-outlined" aria-hidden="true">shield</span>
+        CoreBid Risk Explainer
+      </span>
+      <span class="tag">MVP</span>
+    </header>
+    <main id="app" aria-live="polite"></main>
+    <nav class="nav" id="nav" aria-label="Demo screens"></nav>
+  </div>
+
+  <script>
+    (() => {
+      const S = {
+        e: '500',
+        sl: '490',
+        t: '520',
+        q: '10',
+        pr: 492,
+        off: false,
+        nsl: '480',
+        err: '',
+        scr: 1,
+        note: ''
+      };
+
+      let P = null;
+      let tm = null;
+      let left = 0;
+
+      const f = n => '₹' + Number(n).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+      const $ = id => document.getElementById(id);
+      const ic = name => `<span class="material-symbols-outlined" aria-hidden="true">${name}</span>`;
+
+      const parseNum = raw => {
+        const s = String(raw ?? '').trim();
+        if (s === '') return NaN;
+        const n = Number(s);
+        return Number.isFinite(n) ? n : NaN;
+      };
+
+      const getVals = () => ({
+        e: parseNum(S.e),
+        sl: parseNum(S.sl),
+        t: parseNum(S.t),
+        q: parseNum(S.q)
+      });
+
+      function calc(e, sl, t, q) {
+        const r = e - sl;
+        const w = Math.max(t - e, 0);
+        return {
+          r,
+          l: r * q,
+          w,
+          wq: w * q,
+          rr: r > 0 ? w / r : 0,
+          pos: e * q,
+          rp: r / e * 100,
+          wp: w / e * 100
+        };
+      }
+
+      function validate() {
+        const { e, sl, t, q } = getVals();
+        if ([S.e, S.sl, S.t, S.q].some(v => String(v ?? '').trim() === '')) {
+          return 'Please fill in all four fields before checking risk.';
+        }
+        if ([e, sl, t, q].some(v => Number.isNaN(v) || v <= 0)) {
+          return 'Every value must be a valid number greater than zero.';
+        }
+        if (!Number.isInteger(q)) {
+          return 'Quantity must be a whole number of shares.';
+        }
+        if (sl >= e) {
+          return `Stop-loss (${f(sl)}) must be below the entry price (${f(e)}) for a buy trade.`;
+        }
+        if (t <= e) {
+          return `Target (${f(t)}) must be above the entry price (${f(e)}).`;
+        }
+        return '';
+      }
+
+      function stopTimer() {
+        if (tm) {
+          clearInterval(tm);
+          tm = null;
+        }
+        left = 0;
+      }
+
+      function ensurePlan() {
+        if (!P) {
+          P = { e: 500, sl: 490, t: 520, q: 10, ch: 0 };
+          S.pr = 492;
+        }
+      }
+
+      function go(n) {
+        stopTimer();
+        S.scr = n;
+        if (n >= 3) ensurePlan();
+        try { location.hash = 's' + n; } catch {}
+        render();
+      }
+
+      function renderNav() {
+        const nav = $('nav');
+        nav.innerHTML = '<span style="margin-right:4px">Screens:</span>' +
+          [1, 2, 3, 4, 5].map(i =>
+            `<button type="button" class="pill${i === S.scr ? ' on' : ''}" data-go="${i}" aria-label="Go to screen ${i}"${i === S.scr ? ' aria-current="page"' : ''}>${i}</button>`
+          ).join('');
+      }
+
+      function updateScreen3Price() {
+        const c = calc(P.e, P.sl, P.t, P.q);
+        const pl = (S.pr - P.e) * P.q;
+        const d = S.pr - P.sl;
+        const [cls, icon, msg] = d <= 0
+          ? ['e', 'error', `Stop-loss zone reached. Plan says exit at ${f(P.sl)}.`]
+          : d <= 3
+            ? ['w', 'warning', `Price is ${f(d)} above stop-loss. Stay with your plan.`]
+            : ['o', 'check_circle', 'Trade is within your plan.'];
+
+        const prVal = $('s3-pr');
+        const plVal = $('s3-pl');
+        const status = $('s3-status');
+        if (prVal) prVal.textContent = f(S.pr);
+        if (plVal) plVal.textContent = `${pl < 0 ? '-' : '+'}${f(Math.abs(pl))}`;
+        if (status) {
+          status.className = `al ${cls}`;
+          status.innerHTML = `${ic(icon)}<div>${msg}</div>`;
+        }
+        const maxLossEl = $('s3-maxloss');
+        if (maxLossEl) maxLossEl.textContent = f(c.l);
+      }
+
+      function updateGuard(startTimer = false) {
+        const box = $('gi');
+        const btn = $('wb');
+        if (!box || !btn) return;
+
+        const nsl = parseNum(S.nsl);
+        if (String(S.nsl ?? '').trim() === '' || Number.isNaN(nsl) || nsl <= 0 || nsl >= P.e) {
+          stopTimer();
+          box.innerHTML = `<div class="al e" style="margin-top:12px">${ic('error')}<div>Enter a valid stop-loss below entry (${f(P.e)}).</div></div>`;
+          btn.disabled = true;
+          btn.innerHTML = `${ic('lock_open')}Change anyway`;
+          return;
+        }
+
+        const origLoss = calc(P.e, P.sl, P.t, P.q).l;
+        const newLoss = (P.e - nsl) * P.q;
+        const delta = newLoss - origLoss;
+
+        if (delta > 0) {
+          box.innerHTML = `<div class="al e" style="margin-top:12px">${ic('warning')}<div><b>Warning:</b> moving stop-loss to ${f(nsl)} raises max loss from ${f(origLoss)} to <b>${f(newLoss)}</b> (+${f(delta)}).</div></div>`;
+          if (startTimer || (!tm && left === 0)) {
+            stopTimer();
+            left = 10;
+            btn.disabled = true;
+            btn.innerHTML = `${ic('timer')}Change anyway (wait ${left}s)`;
+            tm = setInterval(() => {
+              left -= 1;
+              if (left <= 0) {
+                stopTimer();
+                btn.disabled = false;
+                btn.innerHTML = `${ic('lock_open')}Change anyway`;
+              } else {
+                btn.innerHTML = `${ic('timer')}Change anyway (wait ${left}s)`;
+              }
+            }, 1000);
+          } else if (left > 0) {
+            btn.disabled = true;
+            btn.innerHTML = `${ic('timer')}Change anyway (wait ${left}s)`;
+          } else {
+            btn.disabled = false;
+            btn.innerHTML = `${ic('lock_open')}Change anyway`;
+          }
+        } else {
+          stopTimer();
+          box.innerHTML = `<div class="al o" style="margin-top:12px">${ic('check_circle')}<div>This tightens your stop-loss. Max loss drops to ${f(newLoss)}.</div></div>`;
+          btn.disabled = false;
+          btn.innerHTML = `${ic('check')}Apply tighter stop-loss`;
+        }
+      }
+
+      function render() {
+        const app = $('app');
+        const n = S.scr;
+
+        if (n === 1) {
+          app.innerHTML = `
+            <div class="card">
+              <h2>Plan your trade</h2>
+              <p class="mu">Step 1 of 3. Enter order numbers before placing the trade.</p>
+              <label for="in-e">Entry price (INR)</label>
+              <input id="in-e" type="number" inputmode="decimal" step="any" data-key="e" value="${S.e}">
+              <label for="in-sl">Stop-loss price (INR)</label>
+              <input id="in-sl" type="number" inputmode="decimal" step="any" data-key="sl" value="${S.sl}">
+              <label for="in-t">Target price (INR)</label>
+              <input id="in-t" type="number" inputmode="decimal" step="any" data-key="t" value="${S.t}">
+              <label for="in-q">Quantity (shares)</label>
+              <input id="in-q" type="number" inputmode="numeric" step="1" data-key="q" value="${S.q}">
+              <button type="button" id="btn-check" style="margin-top:14px">${ic('calculate')}Check my risk</button>
+            </div>
+            <p class="mu" style="padding:0 2px">Explains risk only. Does not place orders or predict prices.</p>`;
+        } else if (n === 2) {
+          const { e, sl, t, q } = getVals();
+          const c = calc(e, sl, t, q);
+          const pr = (c.r / (c.r + c.w)) * 100;
+          app.innerHTML = `
+            <div class="card">
+              <h2>Risk check</h2>
+              <p class="mu">${q} shares &middot; Position value ${f(c.pos)}</p>
+              <div class="g" style="margin-top:12px">
+                <div class="m"><span>Maximum loss</span><b>${f(c.l)}</b></div>
+                <div class="m"><span>Risk per share</span><b>${f(c.r)} (${c.rp.toFixed(1)}%)</b></div>
+                <div class="m"><span>Possible gain</span><b>${f(c.wq)}</b></div>
+                <div class="m"><span>Risk / reward</span><b>1 : ${c.rr.toFixed(1)}</b></div>
+              </div>
+              <div class="bar" aria-label="Risk to reward bar">
+                <i style="width:${pr}%;background:var(--primary)"></i>
+                <i style="width:${100 - pr}%;background:var(--bg)"></i>
+              </div>
+              <div class="lab"><span>SL ${f(sl)}</span><span>Entry ${f(e)}</span><span>Target ${f(t)}</span></div>
+            </div>
+            <div class="card">
+              <span class="chip${S.off ? ' f' : ''}">${ic(S.off ? 'cloud_off' : 'description')}${S.off ? 'Built-in fallback' : 'Summary'}</span>
+              <p style="font-size:13px">If price falls to ${f(sl)}, your stop-loss exits with a maximum loss of <b>${f(c.l)}</b>. You are risking ${f(c.l)} to aim for ${f(c.wq)}.${S.off ? '' : ` One winning trade covers roughly ${c.rr.toFixed(1)} planned losses.`}</p>
+              <p class="mu">A favorable ratio does not guarantee a winning trade.</p>
+              <label class="chk-row">
+                <input type="checkbox" id="chk-off"${S.off ? ' checked' : ''}>
+                Simulate service offline
+              </label>
+            </div>
+            <button type="button" id="btn-conf">${ic('lock')}Confirm and lock plan</button>
+            <button type="button" class="sec" data-go="1">${ic('edit')}Edit numbers</button>`;
+        } else if (n === 3) {
+          const c = calc(P.e, P.sl, P.t, P.q);
+          app.innerHTML = `
+            ${S.note ? `<div class="al o">${ic('info')}<div>${S.note}</div></div>` : ''}
+            <div class="card">
+              <h2>Active plan (locked)</h2>
+              <div class="row"><span>Entry</span><b>${f(P.e)}</b></div>
+              <div class="row"><span>Stop-loss</span><b>${f(P.sl)}</b></div>
+              <div class="row"><span>Target</span><b>${f(P.t)}</b></div>
+              <div class="row"><span>Quantity</span><b>${P.q}</b></div>
+              <div class="row"><span>Max loss</span><b id="s3-maxloss">${f(c.l)}</b></div>
+            </div>
+            <div class="card">
+              <label for="s3-range" style="margin-top:0">Simulated market price: <b id="s3-pr">${f(S.pr)}</b></label>
+              <input id="s3-range" type="range" min="${P.sl - 15}" max="${P.t + 10}" value="${S.pr}">
+              <p style="font-size:13px">Current P/L: <b id="s3-pl"></b></p>
+            </div>
+            <div id="s3-status" class="al o"></div>
+            <button type="button" class="sec" id="btn-open-guard">${ic('tune')}Change stop-loss</button>
+            <button type="button" data-go="1">${ic('add')}Finish and plan new trade</button>`;
+          updateScreen3Price();
+        } else if (n === 4) {
+          app.innerHTML = `
+            <div class="al w">${ic('warning')}<div><b>Plan Guard</b><p>You are modifying a locked stop-loss. Review the impact first.</p></div></div>
+            <div class="card">
+              <h2>Change stop-loss</h2>
+              <p class="mu">Original: ${f(P.sl)} (max loss ${f(calc(P.e, P.sl, P.t, P.q).l)})</p>
+              <label for="in-nsl">New stop-loss (INR)</label>
+              <input id="in-nsl" type="number" inputmode="decimal" step="any" value="${S.nsl}">
+              <div id="gi"></div>
+            </div>
+            <button type="button" id="btn-keep">${ic('lock')}Keep ${f(P.sl)} plan</button>
+            <button type="button" class="bad" id="wb">${ic('lock_open')}Change anyway</button>`;
+          updateGuard(true);
+        } else if (n === 5) {
+          app.innerHTML = `
+            <div class="al e">${ic('error')}<div><b>Cannot calculate yet</b><p>${S.err || `Stop-loss (${f(505)}) must be below the entry price (${f(500)}) for a buy trade.`}</p></div></div>
+            <div class="card">
+              <h2>How to fix it</h2>
+              <p class="mu">Your other numbers are saved.</p>
+              <button type="button" id="btn-fix" style="margin-top:12px">${ic('auto_fix_high')}Suggest stop-loss (2% below entry)</button>
+              <button type="button" class="sec" data-go="1">${ic('edit')}Edit numbers</button>
+            </div>`;
+        }
+
+        renderNav();
+      }
+
+      // Event delegation for clicks
+      document.body.addEventListener('click', ev => {
+        const goBtn = ev.target.closest('[data-go]');
+        if (goBtn) {
+          go(Number(goBtn.dataset.go));
+          return;
+        }
+        const id = ev.target.closest('button')?.id;
+        if (id === 'btn-check') {
+          S.err = validate();
+          go(S.err ? 5 : 2);
+        } else if (id === 'btn-conf') {
+          const { e, sl, t, q } = getVals();
+          P = { e, sl, t, q, ch: 0 };
+          S.pr = Math.round(sl + 2);
+          S.note = '';
+          go(3);
+        } else if (id === 'btn-fix') {
+          const e = parseNum(S.e);
+          if (!Number.isNaN(e) && e > 0) S.sl = String(Math.round(e * 0.98 * 100) / 100);
+          S.err = '';
+          go(1);
+        } else if (id === 'btn-open-guard') {
+          S.nsl = String(P.sl - 10);
+          go(4);
+        } else if (id === 'btn-keep') {
+          S.note = `Original plan kept. Max loss stays ${f(calc(P.e, P.sl, P.t, P.q).l)}.`;
+          go(3);
+        } else if (id === 'wb') {
+          const nsl = parseNum(S.nsl);
+          if (Number.isNaN(nsl) || nsl <= 0 || nsl >= P.e) return;
+          P.sl = nsl;
+          P.ch += 1;
+          S.note = `Stop-loss changed to ${f(P.sl)}. Change logged.`;
+          go(3);
+        }
+      });
+
+      // Event delegation for inputs without full re-renders
+      document.body.addEventListener('input', ev => {
+        const el = ev.target;
+        if (el.dataset.key) {
+          S[el.dataset.key] = el.value;
+        } else if (el.id === 's3-range') {
+          S.pr = Number(el.value);
+          updateScreen3Price();
+        } else if (el.id === 'in-nsl') {
+          S.nsl = el.value;
+          updateGuard(false);
+        }
+      });
+
+      document.body.addEventListener('change', ev => {
+        if (ev.target.id === 'chk-off') {
+          S.off = ev.target.checked;
+          render();
+        }
+      });
+
+      const h0 = parseInt((location.hash || '').slice(2), 10);
+      go(h0 >= 1 && h0 <= 5 ? h0 : 1);
+    })();
+  </script>
+</body>
+</html>
